@@ -293,6 +293,48 @@ footer.band{padding-block:clamp(22px,3vw,36px)}
 .feat .nesta li{counter-increment:s;display:flex;gap:12px;align-items:baseline;padding:9px 0;margin:0;border-bottom:1px solid rgba(103,173,67,.25);font-weight:500}
 .feat .nesta li::before{content:counter(s,decimal-leading-zero);font-weight:700;font-size:14px;color:var(--verde);min-width:1.6em}
 .feat .nesta .note{margin:8px 0 0}
+/* ===== Tela de detalhes no estilo da página inicial ===== */
+dialog::backdrop{background:rgba(24,44,30,.45);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+#dView{max-width:min(1000px,calc(100vw - 32px));border-radius:26px;box-shadow:0 40px 80px -30px rgba(15,40,25,.55)}
+#dView .dlg{padding:0}
+#dView .det{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);grid-template-rows:none;gap:0;column-gap:0;row-gap:0;min-height:min(560px,calc(100dvh - 32px))}
+.dside{position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;padding:44px 34px 34px;
+ background:radial-gradient(420px 380px at 30% 40%,#DCE8D5 0,rgba(220,232,213,0) 75%),radial-gradient(300px 260px at 100% 0,#E5F3F3 0,rgba(229,243,243,0) 75%),linear-gradient(180deg,#F3F8EE,#EAF3E4)}
+.dtopo{position:absolute;inset:0;width:100%;height:100%;color:var(--verde);opacity:.16;pointer-events:none}
+.dblob{position:absolute;width:86%;aspect-ratio:1;left:7%;top:12%;background:#cfe2c3;border-radius:46% 54% 42% 58%/55% 45% 55% 45%}
+.dside .dcov{position:relative;width:min(100%,230px);grid-column:auto;grid-row:auto}
+.dside .dact{position:relative;width:min(100%,250px);display:grid;gap:10px;padding:0;grid-column:auto;grid-row:auto}
+.dside .dact .btn{width:100%;justify-content:center}
+.dside .dact .btn-s{background:rgba(255,255,249,.85)}
+.dmain{padding:clamp(30px,3.6vw,48px) clamp(26px,3.6vw,48px) clamp(26px,3vw,40px);padding-right:clamp(64px,6vw,80px);min-width:0}
+.dmain .sub{margin:0 0 8px;font-size:15px}
+.dmain h2{font-size:clamp(26px,2.8vw,36px);line-height:1.1;margin:0 0 14px}
+.dmain .tags{margin:0 0 18px}
+.dmain .dres{font-size:17px;line-height:1.6;margin:0 0 24px}
+.dsec{margin:0 0 22px}
+.dsec .k{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--azul-esc);margin:0 0 6px}
+.dsum{list-style:none;counter-reset:s;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));column-gap:28px}
+.dsum li{counter-increment:s;display:flex;gap:12px;align-items:baseline;padding:9px 0;border-bottom:1px solid rgba(103,173,67,.25);font-weight:500}
+.dsum li::before{content:counter(s,decimal-leading-zero);font-weight:700;font-size:14px;color:var(--verde);min-width:1.6em}
+.daut{list-style:none;margin:4px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.daut li{display:inline-flex;align-items:center;gap:8px;background:var(--azul-claro);border-radius:999px;padding:4px 14px 4px 4px;font-size:15px}
+.daut li span{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--verde);color:#fff;font-weight:700;font-size:13px}
+#dView .xabs{top:16px;right:16px;background:rgba(255,255,249,.9);box-shadow:0 4px 14px -6px rgba(20,40,25,.4)}
+@media(max-width:760px){
+ #dView{border-radius:24px 24px 0 0;max-width:100%}
+ #dView .dlg{max-height:92dvh}
+ #dView .det{grid-template-columns:minmax(0,1fr);min-height:0}
+ .dside{flex-direction:row;align-items:center;gap:18px;padding:30px 18px 20px;justify-content:flex-start}
+ .dside::before{content:"";position:absolute;top:8px;left:50%;width:44px;height:5px;margin-left:-22px;border-radius:9px;background:rgba(20,40,25,.18)}
+ .dblob{width:150px;left:-10px;top:6px}
+ .dside .dcov{width:118px;flex:none}
+ .dside .dact{flex:1;width:auto;grid-template-columns:minmax(0,1fr);margin-top:34px}
+ .dside .dact .btn{min-height:44px;padding:0 14px}
+ .dmain{padding:20px 18px 28px}
+ .dmain h2{font-size:23px}
+ .dmain .dres{font-size:16px}
+ .dsum{grid-template-columns:minmax(0,1fr)}
+}
 </style>
 <script>
 /* Animações só quando o aparelho e a rede aguentam: respeita "reduzir movimento", economia de dados e rede lenta */
@@ -510,18 +552,21 @@ function render(){
 function openView(id){
   const e=S.eds.find(x=>x.id===id);if(!e)return;
   const sum=sumList(e),tags=tagList(e);
+  const aut=(e.autores||'').split(/\s*[,;]\s*|\s+e\s+/).filter(Boolean);
   $('viewBody').innerHTML=`<button class="x xabs" data-close aria-label="Fechar">×</button>
    <div class="det">
-    <div class="dcov">${cover(e,1)}</div>
-    <div class="dhd"><p class="sub">${esc(quando(e))}</p><h2>${esc(e.titulo)}</h2>
-     ${tags.length?`<div class="tags">${tags.map(t=>`<span class="tag">${esc(t)}</span>`).join('')}</div>`:''}</div>
-    <div class="dact">${readBtn(e,'btn-v')}${shareBtn(e)}</div>
-    <div class="dbody">
+    <aside class="dside">
+     <svg class="dtopo" viewBox="0 0 1440 720" preserveAspectRatio="xMidYMid slice" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M0 154 L24 154 L48 155 L72 157 L96 157 L120 155 L144 151 L168 145 L192 138 L216 133 L240 130 L264 131 L288 135 L312 141 L336 147 L360 151 L384 152 L408 148 L432 142 L456 134 L480 126 L504 119 L528 115 L552 114 L576 114 L600 114 L624 114 L648 111 L672 108 L696 104 L720 101 L744 101 L768 104 L792 112 L816 123 L840 135 L864 146 L888 155 L912 160 L936 161 L960 160 L984 157 L1008 154 L1032 153 L1056 154 L1080 156 L1104 158 L1128 159 L1152 157 L1176 153 L1200 147 L1224 140 L1248 135 L1272 132 L1296 133 L1320 138 L1344 144 L1368 150 L1392 154 L1416 155 L1440 152"/><path d="M0 189 L24 184 L48 184 L72 186 L96 191 L120 195 L144 198 L168 198 L192 196 L216 192 L240 187 L264 184 L288 183 L312 184 L336 186 L360 188 L384 187 L408 184 L432 177 L456 168 L480 157 L504 149 L528 143 L552 141 L576 144 L600 150 L624 158 L648 165 L672 172 L696 175 L720 178 L744 180 L768 182 L792 186 L816 193 L840 201 L864 208 L888 215 L912 218 L936 217 L960 212 L984 204 L1008 196 L1032 190 L1056 186 L1080 186 L1104 188 L1128 193 L1152 197 L1176 200 L1200 200 L1224 198 L1248 194 L1272 190 L1296 187 L1320 187 L1344 188 L1368 191 L1392 193 L1416 192 L1440 188"/><path d="M0 234 L24 231 L48 230 L72 232 L96 237 L120 243 L144 248 L168 251 L192 250 L216 244 L240 236 L264 227 L288 219 L312 212 L336 209 L360 207 L384 208 L408 208 L432 207 L456 205 L480 202 L504 198 L528 196 L552 198 L576 203 L600 212 L624 224 L648 236 L672 246 L696 253 L720 256 L744 256 L768 253 L792 249 L816 246 L840 246 L864 247 L888 249 L912 252 L936 252 L960 251 L984 247 L1008 241 L1032 236 L1056 232 L1080 232 L1104 234 L1128 240 L1152 246 L1176 252 L1200 255 L1224 253 L1248 249 L1272 241 L1296 232 L1320 223 L1344 217 L1368 213 L1392 212 L1416 211 L1440 211"/><path d="M0 295 L24 290 L48 286 L72 283 L96 282 L120 282 L144 283 L168 284 L192 282 L216 276 L240 268 L264 258 L288 248 L312 240 L336 236 L360 237 L384 241 L408 249 L432 257 L456 265 L480 270 L504 274 L528 275 L552 277 L576 279 L600 284 L624 290 L648 298 L672 304 L696 309 L720 310 L744 308 L768 302 L792 294 L816 287 L840 282 L864 280 L888 282 L912 287 L936 292 L960 297 L984 299 L1008 299 L1032 297 L1056 293 L1080 289 L1104 286 L1128 286 L1152 287 L1176 289 L1200 289 L1224 287 L1248 281 L1272 273 L1296 262 L1320 251 L1344 243 L1368 238 L1392 237 L1416 241 L1440 247"/><path d="M0 346 L24 339 L48 330 L72 320 L96 311 L120 305 L144 302 L168 302 L192 302 L216 302 L240 302 L264 299 L288 296 L312 294 L336 293 L360 297 L384 303 L408 313 L432 325 L456 336 L480 345 L504 350 L528 351 L552 349 L576 345 L600 341 L624 338 L648 338 L672 340 L696 343 L720 346 L744 346 L768 345 L792 341 L816 336 L840 332 L864 330 L888 332 L912 336 L936 342 L960 348 L984 353 L1008 354 L1032 351 L1056 344 L1080 335 L1104 325 L1128 316 L1152 310 L1176 307 L1200 306 L1224 306 L1248 305 L1272 303 L1296 299 L1320 295 L1344 291 L1368 290 L1392 292 L1416 299 L1440 308"/><path d="M0 375 L24 368 L48 359 L72 349 L96 340 L120 333 L144 331 L168 334 L192 340 L216 348 L240 357 L264 364 L288 369 L312 371 L336 373 L360 374 L384 376 L408 381 L432 387 L456 393 L480 399 L504 402 L528 402 L552 398 L576 392 L600 385 L624 379 L648 376 L672 376 L696 380 L720 386 L744 392 L768 397 L792 399 L816 398 L840 395 L864 391 L888 387 L912 385 L936 384 L960 385 L984 386 L1008 385 L1032 381 L1056 373 L1080 364 L1104 353 L1128 343 L1152 335 L1176 332 L1200 334 L1224 339 L1248 346 L1272 354 L1296 360 L1320 364 L1344 366 L1368 367 L1392 368 L1416 371 L1440 376"/><path d="M0 397 L24 398 L48 397 L72 394 L96 392 L120 390 L144 391 L168 396 L192 404 L216 414 L240 426 L264 435 L288 442 L312 445 L336 444 L360 440 L384 436 L408 432 L432 430 L456 431 L480 434 L504 437 L528 440 L552 441 L576 439 L600 436 L624 433 L648 430 L672 430 L696 432 L720 438 L744 444 L768 450 L792 453 L816 452 L840 446 L864 438 L888 427 L912 417 L936 409 L960 404 L984 401 L1008 401 L1032 400 L1056 400 L1080 397 L1104 394 L1128 390 L1152 387 L1176 388 L1200 392 L1224 399 L1248 409 L1272 421 L1296 430 L1320 437 L1344 440 L1368 440 L1392 436 L1416 432 L1440 429"/><path d="M0 440 L24 449 L48 457 L72 464 L96 467 L120 469 L144 469 L168 470 L192 472 L216 477 L240 482 L264 488 L288 493 L312 495 L336 493 L360 489 L384 482 L408 476 L432 472 L456 471 L480 473 L504 479 L528 486 L552 493 L576 498 L600 499 L624 497 L648 493 L672 489 L696 485 L720 483 L744 482 L768 482 L792 481 L816 479 L840 473 L864 465 L888 455 L912 444 L936 435 L960 429 L984 429 L1008 432 L1032 438 L1056 446 L1080 454 L1104 459 L1128 462 L1152 463 L1176 464 L1200 465 L1224 468 L1248 472 L1272 479 L1296 485 L1320 490 L1344 492 L1368 491 L1392 486 L1416 480 L1440 474"/><path d="M0 504 L24 515 L48 525 L72 534 L96 538 L120 539 L144 536 L168 531 L192 526 L216 523 L240 522 L264 524 L288 528 L312 532 L336 535 L360 536 L384 535 L408 532 L432 530 L456 528 L480 530 L504 534 L528 539 L552 545 L576 550 L600 551 L624 548 L648 541 L672 531 L696 520 L720 509 L744 502 L768 497 L792 496 L816 496 L840 496 L864 495 L888 493 L912 489 L936 486 L960 485 L984 486 L1008 492 L1032 500 L1056 510 L1080 521 L1104 529 L1128 534 L1152 535 L1176 532 L1200 528 L1224 523 L1248 520 L1272 520 L1296 522 L1320 526 L1344 531 L1368 534 L1392 535 L1416 533 L1440 531"/></svg>
+     <div class="dblob"></div>
+     <div class="dcov">${cover(e,1)}</div>
+     <div class="dact">${readBtn(e,'btn-v')}${shareBtn(e)}</div>
+    </aside>
+    <div class="dmain">
+     <p class="sub">${esc(quando(e))}</p><h2>${esc(e.titulo)}</h2>
+     ${tags.length?`<div class="tags">${tags.map(t=>`<span class="tag">${esc(t)}</span>`).join('')}</div>`:''}
      ${e.resumo?`<p class="dres">${esc(e.resumo)}</p>`:''}
-     <div class="dcards">
-      ${sum.length?`<div class="dcard"><p class="k">Nesta edição</p><ol>${sum.map(s=>`<li>${esc(s)}</li>`).join('')}</ol></div>`:''}
-      ${e.autores?`<div class="dcard"><p class="k">Autores</p><p>${esc(e.autores)}</p></div>`:''}
-     </div>
+     ${sum.length?`<div class="dsec"><p class="k">Nesta edição</p><ol class="dsum">${sum.map(s=>`<li>${esc(s)}</li>`).join('')}</ol></div>`:''}
+     ${aut.length?`<div class="dsec"><p class="k">Autores</p><ul class="daut">${aut.map(a=>`<li><span aria-hidden="true">${esc(a.trim()[0]||'')}</span>${esc(a)}</li>`).join('')}</ul></div>`:''}
     </div>
    </div>`;
   if(!$('dView').open)$('dView').showModal();
