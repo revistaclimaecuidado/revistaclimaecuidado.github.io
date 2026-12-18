@@ -1,0 +1,39 @@
+# Publica o site no GitHub Pages.
+# Roda quando algo muda no repositório, a cada 3 horas (para pegar edições novas da planilha)
+# e quando alguém clica em "Run workflow" na aba Actions.
+name: Publicar site
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '17 */3 * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - id: pages
+        uses: actions/configure-pages@v6
+      - name: Montar o site (lê a planilha, copia PDFs e capas)
+        run: node scripts/montar-site.mjs . _site
+        env:
+          SITE_URL: ${{ steps.pages.outputs.base_url }}
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+      - id: deploy
+        uses: actions/deploy-pages@v5

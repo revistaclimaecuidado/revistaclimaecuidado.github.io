@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<base href="/">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Revista PET-Saúde Clima</title>
+<meta name="description" content="Acervo das edições bimestrais da revista do PET-Saúde Clima, GAT 02 – Baturité: clima, saúde e educação.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Revista PET-Saúde Clima">
+<meta property="og:title" content="Revista PET-Saúde Clima">
+<meta property="og:description" content="Edições bimestrais sobre clima, saúde e educação, do GAT 02 – Baturité do PET-Saúde Clima. Leia online.">
+<meta property="og:image" content="https://lh3.googleusercontent.com/d/1yz3uaH8ZU2FG64VcbXO3pWijP7DQWQ40">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* Fonte oficial do guia: Alte Haas Grotesk. Se os arquivos estiverem na pasta fonts/ (ou instalados no computador de quem lê), o site usa a fonte oficial; senão usa Archivo, parecida. */
+@font-face{font-family:"Alte Haas Grotesk";font-weight:400;font-display:swap;src:local("Alte Haas Grotesk"),local("AlteHaasGrotesk"),url(fonts/AlteHaasGroteskRegular.ttf) format("truetype")}
+@font-face{font-family:"Alte Haas Grotesk";font-weight:700;font-display:swap;src:local("Alte Haas Grotesk Bold"),local("AlteHaasGrotesk-Bold"),url(fonts/AlteHaasGroteskBold.ttf) format("truetype")}
+:root{color-scheme:light;
+--bg:#FFFFF9;--verde:#67AD43;--verde-esc:#3f7a26;--azul:#3DADC0;--azul-esc:#1f7f90;--verde-suave:#DCE8D5;--azul-claro:#E5F3F3;
+--ink:#1f2b22;--mut:#56645a;--line:#DCE8D5}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Alte Haas Grotesk",Archivo,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:700;line-height:1.05;margin:0;color:var(--verde)}
+a{color:inherit}
+button,input{font:inherit;font-size:16px}
+button{cursor:pointer;min-height:44px;border-radius:999px;border:0;padding:0 20px;font-weight:700}
+:focus-visible{outline:3px solid var(--azul);outline-offset:3px}
+.band{position:relative;padding-block:clamp(28px,4vw,64px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto;position:relative}
+.sub{color:var(--azul-esc);font-weight:700;font-size:17px;margin:0 0 10px}
+.topo{position:absolute;pointer-events:none;color:var(--verde)}
+header.top{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:18px max(5vw,16px);border-bottom:2px solid var(--line);background:var(--bg);position:relative;z-index:2}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand b{font-size:20px;color:var(--verde);display:block;line-height:1.1}
+.brand span{font-size:14px;color:var(--mut)}
+.brand .logo{height:clamp(40px,5vw,54px);width:auto;flex:none}
+.brand>div{min-width:0}
+header.top nav{display:flex;gap:22px;flex-wrap:wrap}
+header.top nav a{text-decoration:none;font-weight:500}header.top nav a:hover{color:var(--verde-esc);text-decoration:underline}
+.feat{overflow:hidden}
+.feat .wrap{display:grid;grid-template-columns:minmax(0,0.85fr) minmax(0,1.15fr);gap:clamp(28px,5vw,72px);align-items:center}
+.feat .stage{position:relative;display:flex;justify-content:center;padding:24px 0 12px}
+.feat .stage .blob{position:absolute;inset:4% -6% 0 -6%;background:var(--verde-suave);border-radius:46% 54% 42% 58%/55% 45% 55% 45%}
+.feat .stage .book{width:min(100%,340px);position:relative}
+.feat h1{font-size:clamp(36px,5.2vw,60px);margin:6px 0 14px}
+.feat .when{font-size:17px;color:var(--mut);margin:0 0 16px}
+.feat .lead{font-size:18px;max-width:36em;margin:0 0 20px}
+.feat ol{margin:0 0 24px;padding:16px 20px 16px 40px;background:var(--azul-claro);border-radius:16px;max-width:36em}
+.feat ol li{margin:3px 0}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 24px;border-radius:999px;font-weight:700;text-decoration:none}
+.btn-v{background:var(--verde);color:#fff}.btn-v:hover{background:var(--verde-esc)}
+.btn-o{border:2px solid var(--verde);color:var(--verde-esc);background:transparent}.btn-o:hover{background:var(--verde-suave)}
+.btn-row{display:flex;gap:12px;flex-wrap:wrap}
+.tags{margin:0 0 18px}
+.tag{display:inline-block;background:var(--azul-claro);color:var(--azul-esc);border-radius:999px;padding:4px 12px;font-size:14px;font-weight:500;margin:4px 6px 0 0}
+.acervo{border-top:2px solid var(--line)}
+.acervo .head{display:flex;justify-content:space-between;align-items:end;gap:16px 24px;flex-wrap:wrap;margin-bottom:12px}
+.acervo h2{font-size:clamp(30px,4vw,44px)}
+.stats{display:flex;gap:28px;flex-wrap:wrap;color:var(--mut);font-size:15px}
+.stats strong{color:var(--azul-esc);font-size:28px;display:block;line-height:1}
+.tools{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:18px 0 8px}
+#q{flex:1 1 260px;min-height:48px;border-radius:999px;border:2px solid var(--line);background:#fff;color:var(--ink);padding:0 20px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{background:#fff;color:var(--ink);border:2px solid var(--line);font-weight:500;padding:0 16px}
+.chip[aria-pressed=true]{background:var(--verde);color:#fff;border-color:var(--verde)}
+.year{margin-top:40px}
+.year h3{font-size:24px;color:var(--azul-esc);display:flex;align-items:baseline;gap:12px;border-bottom:2px solid var(--line);padding-bottom:10px}
+.year h3 small{font-size:15px;font-weight:400;color:var(--mut)}
+.row{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:36px 28px;padding-top:26px;align-items:end}
+.book{all:unset;cursor:pointer;display:flex;flex-direction:column;justify-content:flex-end;transition:transform .25s ease}
+.row .book:hover{transform:translateY(-6px)}
+.book .meta{font-size:14px;color:var(--mut);padding:12px 2px 0;line-height:1.3;min-height:3.6em}
+.book .meta b{display:block;color:var(--ink);font-size:15px}
+.book:focus-visible{outline:3px solid var(--azul);outline-offset:4px;border-radius:6px}
+/* Capa com aspecto de livro: lombada, vinco e sombra */
+.cover{aspect-ratio:3/4;border-radius:3px 7px 7px 3px;position:relative;overflow:hidden;display:flex;flex-direction:column;padding:10px 10px 12px 16px;
+ box-shadow:0 1px 2px rgba(0,0,0,.18),0 6px 10px -2px rgba(20,40,20,.18),0 22px 30px -12px rgba(20,40,20,.45)}
+.cover::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;
+ background:linear-gradient(90deg,rgba(0,0,0,.32) 0,rgba(0,0,0,.12) 1.6%,rgba(255,255,255,.28) 2.6%,rgba(255,255,255,0) 4.5%,rgba(0,0,0,.08) 6%,rgba(0,0,0,0) 9%,rgba(0,0,0,0) 96%,rgba(0,0,0,.1) 100%),
+ linear-gradient(160deg,rgba(255,255,255,.16),rgba(255,255,255,0) 40%);box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
+.cover.real{aspect-ratio:auto;padding:0;background:#e8ece4 !important}
+.cover.real img{display:block;width:100%;height:auto}
+.cover.real>:not(img){display:none}
+.cover:not(.real) img{display:none}
+.cover .ct{display:flex;justify-content:space-between;font-size:11px;font-weight:700;color:#FFFFF9;position:relative}
+.cover svg{flex:1;width:100%;min-height:0;margin:6px 0}
+.cover .t{font-weight:700;font-size:16px;line-height:1.1;position:relative;color:#FFFFF9}
+.cover .t i{display:block;font-style:normal;font-weight:500;font-size:11px;opacity:.9;margin-top:4px}
+.cover.big{padding:18px 18px 22px 26px}.cover.big .ct{font-size:14px}.cover.big .t{font-size:26px}.cover.big .t i{font-size:14px}
+.cover.big.real{padding:0}
+.note{font-size:15px;color:var(--mut)}
+.ex .book,.book.ex{cursor:default}
+.sobre{background:var(--verde-suave);overflow:hidden}
+.sobre .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px}
+.card{background:var(--bg);border-radius:20px;padding:24px;position:relative}
+.card h3{font-size:24px;margin-bottom:8px}
+.card.blue{background:var(--azul-claro)}.card.blue h3{color:var(--azul-esc)}
+footer{border-top:2px solid var(--line);font-size:15px;color:var(--mut)}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+footer b{color:var(--verde-esc)}
+dialog{border:0;border-radius:20px;padding:0;max-width:min(920px,calc(100vw - 24px));width:100%;background:var(--bg);color:var(--ink);max-height:calc(100dvh - 24px)}
+dialog::backdrop{background:rgba(20,40,25,.55)}
+.dlg{padding:clamp(18px,3vw,32px);overflow:auto}
+.dhead{display:flex;justify-content:space-between;gap:12px;align-items:start;margin-bottom:18px}
+.x{background:var(--verde-suave);color:var(--ink);width:44px;padding:0;font-size:22px;flex:none}
+#dView{max-width:min(980px,calc(100vw - 32px));overflow:hidden}
+#dView .dlg{max-height:calc(100dvh - 32px);overflow:auto;position:relative;padding:clamp(22px,3vw,40px)}
+.xabs{position:absolute;top:14px;right:14px;z-index:2}
+.det{display:grid;grid-template-columns:minmax(0,250px) minmax(0,1fr);grid-template-rows:auto auto 1fr;column-gap:clamp(24px,3.5vw,44px);row-gap:16px}
+.dcov{grid-column:1;grid-row:1/span 2}
+.dact{grid-column:1;grid-row:3;display:grid;gap:10px;align-content:start;padding-top:8px}
+.dact .btn{width:100%;justify-content:center}
+.dhd{grid-column:2;grid-row:1;padding-right:44px}
+.dbody{grid-column:2;grid-row:2/span 2}
+.det h2{font-size:clamp(26px,2.8vw,34px);line-height:1.12;margin:0 0 12px}
+.det .sub{margin:0 0 8px;font-size:15px}
+.det .tags{margin:0}
+.dres{margin:0 0 18px;font-size:17px}
+.dcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.dcard{background:var(--azul-claro);border-radius:16px;padding:14px 18px}
+.dcard .k{color:var(--azul-esc);font-weight:700;font-size:15px;margin:0 0 6px}
+.dcard ol{margin:0;padding-left:20px}.dcard li{margin:2px 0}.dcard p{margin:0}
+@media(max-width:600px){
+ #dView{margin:auto 0 0;width:100%;max-width:100%;border-radius:22px 22px 0 0}
+ #dView .dlg{max-height:92dvh;padding:22px 16px 28px}
+ .det{grid-template-columns:110px minmax(0,1fr);grid-template-rows:auto;column-gap:16px}
+ .dcov{grid-column:1;grid-row:1;align-self:start}
+ .dhd{grid-column:2;grid-row:1;align-self:center;padding-right:36px}
+ .det h2{font-size:21px;margin-bottom:8px}
+ .det .sub{font-size:14px}
+ .det .tags .tag{font-size:13px;padding:3px 10px}
+ .dact{grid-column:1/-1;grid-row:2;grid-template-columns:1fr 1fr;padding-top:4px}
+ .dbody{grid-column:1/-1;grid-row:3}
+ .dres{font-size:16px}
+ .cover.big .ct{font-size:9px}.cover.big .t{font-size:13px}.cover.big{padding:8px 8px 10px 12px}
+}
+@media(max-width:760px){.feat .wrap{grid-template-columns:minmax(0,1fr)}.feat .stage .book{width:min(60%,240px)}.row{grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:28px 18px}header.top nav{display:none}}
+@media(max-width:600px){
+ header.top{padding:12px 16px}
+ .brand{gap:10px}.brand .logo{height:38px}
+ .brand>div{padding-left:10px}.brand b{font-size:15px}.brand span{font-size:13px}
+ .feat{padding-top:18px}
+ .feat .stage{padding:12px 0 4px}
+ .feat h1{font-size:30px;margin:4px 0 10px}
+ .feat .lead{font-size:16px}
+ .feat ol{padding:12px 16px 12px 34px}
+ .btn-row .btn{flex:1 1 auto;justify-content:center}
+ .acervo h2{font-size:30px}
+ .stats{gap:20px}
+ .dlg{padding:16px}
+ dialog{max-height:calc(100dvh - 16px);max-width:calc(100vw - 16px)}
+}
+@media(prefers-reduced-motion:reduce){.book{transition:none}.row .book:hover{transform:none}}
+/* Leitor estilo livro */
+#reader{position:fixed;inset:0;z-index:60;background:#26342b;color:#FFFFF9;display:none;flex-direction:column}
+#reader.on{display:flex}
+@media(max-width:600px){#reader .lg{display:none}}
+#reader .bar{display:flex;align-items:center;gap:12px;padding:10px max(3vw,12px);flex-wrap:wrap}
+#reader .bar b{flex:1;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#reader .bar a,#reader .bar button{color:#FFFFF9}
+#reader .rb{background:rgba(255,255,249,.12);min-width:44px;padding:0 16px;font-weight:700}
+#reader .rb:hover{background:rgba(255,255,249,.22)}
+#reader .stagebk{flex:1;display:flex;align-items:center;justify-content:center;position:relative;min-height:0;padding:8px 56px 16px}
+#reader .nav{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:64px;border-radius:12px;background:rgba(255,255,249,.12);color:#FFFFF9;font-size:26px;padding:0}
+#reader .nav:hover{background:var(--verde)}
+#reader .prev{left:8px}#reader .next{right:8px}
+#reader .msg{text-align:center;max-width:30em}
+#reader .msg .bar2{height:6px;background:rgba(255,255,249,.15);border-radius:3px;margin-top:14px;overflow:hidden}
+#reader .msg .bar2 i{display:block;height:100%;width:0;background:var(--verde);transition:width .2s}
+#reader .count{font-size:15px;opacity:.85;min-width:7em;text-align:center}
+#bookHost{display:flex;justify-content:center}
+#bookHost .pg{background:#fff}
+#bookHost .plink{position:absolute;z-index:3;border-radius:3px;cursor:pointer}
+#bookHost .plink:hover,#bookHost .plink:focus-visible{background:rgba(61,173,192,.18);outline:2px solid rgba(61,173,192,.7)}
+#bookHost .stf__item.--left::after,#bookHost .stf__item.--right::after{content:"";position:absolute;top:0;bottom:0;width:8%;pointer-events:none}
+#bookHost .stf__item.--left::after{right:0;background:linear-gradient(90deg,rgba(0,0,0,0),rgba(0,0,0,.16))}
+#bookHost .stf__item.--right::after{left:0;background:linear-gradient(90deg,rgba(0,0,0,.18),rgba(0,0,0,0))}#bookHost .pg img{display:block;width:100%;height:100%;object-fit:contain;pointer-events:none;user-select:none}
+#reader .nav:disabled{opacity:.25;cursor:default}#reader .nav:disabled:hover{background:rgba(255,255,249,.12)}
+@media(max-width:600px){
+ #reader .bar{gap:8px;padding:8px 10px;flex-wrap:nowrap}
+ #reader .bar b{display:none}
+ #reader .count{flex:1;min-width:0;text-align:left;font-size:14px;order:0}
+ #reader .rb{min-height:40px;padding:0 14px;font-size:15px}
+ #reader .stagebk{padding:6px 6px 16px}
+ #reader .nav{width:38px;height:56px;font-size:24px;background:rgba(20,30,24,.55);z-index:5}
+ #reader .prev{left:4px}#reader .next{right:4px}
+}
+#dShare{max-width:min(440px,calc(100vw - 24px))}
+#dShare .opts{display:grid;gap:10px;margin-top:8px}
+#dShare .opts .btn{justify-content:center}
+#dShare .url{font-size:14px;color:var(--mut);background:var(--azul-claro);border-radius:12px;padding:10px 12px;overflow-wrap:anywhere;margin:14px 0 0}
+.btn-s{background:var(--azul-claro);color:var(--azul-esc)}.btn-s:hover{background:#d3ecec}
+/* ===== Animações (leves: só opacity/transform; desligadas em aparelho fraco, rede lenta ou "reduzir movimento") ===== */
+html.anim .rv{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .8s cubic-bezier(.2,.75,.2,1);transition-delay:var(--d,0s)}
+html.anim .rv.in{opacity:1;transform:none}
+html.anim .feat .stage.rv{transform:translateY(30px) scale(.96)}
+html.anim .feat .stage.rv.in{transform:none}
+html.anim .feat .stage .blob{transition:transform 1.1s cubic-bezier(.2,.75,.2,1) .15s}
+html.anim .feat .stage.rv:not(.in) .blob{transform:scale(.8)}
+html.anim .cover.real img{opacity:0;transition:opacity .5s ease}
+html.anim .cover.real img.ok{opacity:1}
+html.anim .btn{transition:background-color .2s,color .2s,transform .2s,box-shadow .2s}
+html.anim .btn:hover{transform:translateY(-2px)}
+html.anim .btn:active{transform:translateY(0) scale(.98)}
+html.anim .btn-v:hover{box-shadow:0 8px 18px -8px rgba(60,110,40,.7)}
+html.anim .book .cover{transition:box-shadow .3s ease}
+html.anim .row .book:hover .cover{box-shadow:0 2px 4px rgba(0,0,0,.18),0 12px 18px -4px rgba(20,40,20,.22),0 34px 40px -14px rgba(20,40,20,.5)}
+html.anim .feat .stage .book{transition:transform .5s cubic-bezier(.2,.75,.2,1)}
+html.anim .feat .stage .book:hover{transform:translateY(-8px) rotate(-1deg)}
+html.anim dialog[open]{animation:dIn .35s cubic-bezier(.2,.75,.2,1)}
+html.anim dialog[open]::backdrop{animation:fIn .3s ease}
+@keyframes dIn{from{opacity:0;transform:translateY(16px) scale(.97)}}
+@keyframes fIn{from{opacity:0}}
+@media(max-width:760px){html.anim #dView[open]{animation-name:sUp}}
+@keyframes sUp{from{transform:translateY(40px);opacity:.4}}
+html.anim #reader.on{animation:fIn .35s ease}
+/* movimento ambiente, só em aparelhos com folga; pausa fora da tela */
+html.anim-rica .feat .stage .blob{animation:blob 14s ease-in-out infinite alternate}
+html.anim-rica .feat .topo{animation:gira 90s linear infinite}
+html.anim-rica .feat .stage .flutua{animation:flutua 6s ease-in-out infinite}
+html.anim-rica .pausa .blob,html.anim-rica .pausa .topo,html.anim-rica .pausa .flutua{animation-play-state:paused}
+@keyframes blob{0%{border-radius:46% 54% 42% 58%/55% 45% 55% 45%}50%{border-radius:58% 42% 52% 48%/45% 58% 42% 55%}100%{border-radius:42% 58% 60% 40%/52% 40% 60% 48%}}
+@keyframes gira{to{transform:rotate(360deg)}}
+@keyframes flutua{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+/* Tela de abertura: fica até a revista carregar (com limite de tempo) */
+#splash{position:fixed;inset:0;z-index:100;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;transition:opacity .45s ease,visibility 0s .45s;animation:sFim 0s 12s forwards}
+#splash img{width:clamp(84px,14vw,120px);height:auto}
+#splash .sbar{width:120px;height:4px;border-radius:9px;background:var(--verde-suave);overflow:hidden}
+#splash .sbar i{display:block;height:100%;width:40%;border-radius:inherit;background:var(--verde)}
+#splash.fora{opacity:0;visibility:hidden}
+html.anim #splash img{animation:pulsa 1.6s ease-in-out infinite}
+html.anim #splash .sbar i{animation:corre 1.2s ease-in-out infinite}
+html:not(.anim) #splash .sbar i{width:100%;opacity:.5}
+@keyframes pulsa{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+@keyframes corre{0%{transform:translateX(-100%)}100%{transform:translateX(250%)}}
+@keyframes sFim{to{opacity:0;visibility:hidden}}
+/* Primeira dobra mais viva: degradê suave, linhas topográficas e duas manchas */
+.feat{position:relative;background:radial-gradient(900px 620px at 18% 62%,#DCE8D5 0,rgba(220,232,213,0) 70%),radial-gradient(760px 520px at 92% 6%,#E5F3F3 0,rgba(229,243,243,0) 70%),linear-gradient(180deg,#FFFFF9,#F6F9F1)}
+.feat .topo-bg{position:absolute;inset:0;width:100%;height:100%;color:var(--verde);opacity:.16;pointer-events:none}
+.feat .wrap{position:relative}
+.feat .stage .blob{background:#cfe2c3}
+.feat .stage::before{content:"";position:absolute;width:42%;aspect-ratio:1;right:-4%;top:-2%;border-radius:50%;background:var(--azul-claro);border:2px dashed rgba(61,173,192,.35)}
+.feat .stage::after{content:"";position:absolute;width:16%;aspect-ratio:1;left:2%;bottom:6%;border-radius:50%;background:var(--azul);opacity:.18}
+@media(max-width:760px){.feat>.topo,.feat .stage::before,.feat .stage::after{display:none}.feat .topo-bg{opacity:.09}.feat{background:linear-gradient(180deg,#F1F7EC,#FFFFF9 70%)}}
+@media(min-width:761px){.feat{display:flex;align-items:center}.feat>.wrap{width:100%}}
+/* ===== Unidade visual com a primeira dobra ===== */
+header.top{position:sticky;top:0;z-index:20;background:transparent;border-bottom:1px solid transparent;transition:background-color .3s,box-shadow .3s,border-color .3s}
+header.top.sombra{background:rgba(255,255,249,.82);-webkit-backdrop-filter:saturate(1.4) blur(12px);backdrop-filter:saturate(1.4) blur(12px);border-bottom-color:rgba(103,173,67,.15);box-shadow:0 8px 24px -18px rgba(20,40,25,.45)}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){header.top.sombra{background:rgba(255,255,249,.97)}}
+header.top nav a{position:relative;padding:6px 2px}
+header.top nav a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;border-radius:2px;background:var(--verde);transform:scaleX(0);transform-origin:left;transition:transform .25s ease}
+header.top nav a:hover{text-decoration:none}header.top nav a:hover::after{transform:scaleX(1)}
+.feat{margin-top:calc(-1 * var(--hh,92px));padding-top:calc(var(--hh,92px) + clamp(28px,4vw,64px))}
+@media(min-width:761px){.feat{min-height:100svh}}
+.acervo{border-top:0;background:linear-gradient(180deg,#F6F9F1 0,#FFFFF9 260px);overflow:hidden}
+.acervo .topo-ac{position:absolute;top:0;left:0;width:100%;height:360px;color:var(--verde);opacity:.08;pointer-events:none;-webkit-mask-image:linear-gradient(#000,transparent);mask-image:linear-gradient(#000,transparent)}
+#q{border-color:transparent;box-shadow:0 0 0 1px rgba(103,173,67,.22),0 10px 28px -20px rgba(20,60,40,.45)}
+#q:focus{outline:none;box-shadow:0 0 0 2px var(--verde),0 10px 28px -20px rgba(20,60,40,.45)}
+.year h3{border-bottom:0;padding-bottom:0}
+.sobre{position:relative;background:linear-gradient(180deg,#DCE8D5,#E5F1E8);padding-top:clamp(64px,7vw,110px)}
+.sobre .onda{position:absolute;top:-1px;left:0;width:100%;height:clamp(28px,4vw,60px);fill:#FFFFF9;transform:scaleY(-1)}
+.card{box-shadow:0 1px 0 rgba(20,40,25,.04),0 16px 34px -24px rgba(20,60,40,.45)}
+footer{border-top:0;background:#E5F1E8}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+#acervo,#sobre{scroll-margin-top:calc(var(--hh,92px) - 8px)}
+footer.band{padding-block:clamp(22px,3vw,36px)}
+/* Sobre: texto à esquerda, dois cartões com ícone à direita, linhas topográficas no fundo todo */
+.sobre .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center}
+.sobre .topo-so{position:absolute;inset:0;width:100%;height:100%;color:var(--verde);opacity:.13;pointer-events:none}
+.sintro h2{font-size:clamp(30px,4vw,44px);margin:4px 0 14px}
+.sintro p:last-child{font-size:clamp(17px,1.5vw,20px);line-height:1.6;max-width:34em;margin:0}
+.sinfo{display:grid;gap:16px}
+.sinfo .card{display:flex;gap:18px;align-items:flex-start;background:rgba(255,255,249,.9);padding:22px 24px}
+.sinfo .card h3{font-size:21px;margin:2px 0 6px;color:var(--azul-esc)}
+.sinfo .card p{margin:0}
+.ico{flex:none;width:48px;height:48px;border-radius:14px;display:grid;place-items:center;background:var(--verde-suave);color:var(--verde-esc)}
+.ico.az{background:var(--azul-claro);color:var(--azul-esc)}
+.sinfo .ico svg{width:26px;height:26px;flex:none}
+@media(max-width:760px){.sobre .wrap{grid-template-columns:minmax(0,1fr)}.sinfo .card{padding:18px}.ico{width:42px;height:42px}}
+/* Sumário da edição em destaque: lista integrada, sem caixa */
+.feat .nesta{margin:4px 0 26px;max-width:36em}
+.feat .nesta .k{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--azul-esc);margin:0 0 6px}
+.feat .nesta ol{list-style:none;counter-reset:s;margin:0;padding:0;background:none;border-radius:0;max-width:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));column-gap:28px}
+.feat .nesta li{counter-increment:s;display:flex;gap:12px;align-items:baseline;padding:9px 0;margin:0;border-bottom:1px solid rgba(103,173,67,.25);font-weight:500}
+.feat .nesta li::before{content:counter(s,decimal-leading-zero);font-weight:700;font-size:14px;color:var(--verde);min-width:1.6em}
+.feat .nesta .note{margin:8px 0 0}
+</style>
+<script>
+/* Animações só quando o aparelho e a rede aguentam: respeita "reduzir movimento", economia de dados e rede lenta */
+(()=>{const d=document.documentElement,c=navigator.connection||{},m=navigator.deviceMemory,n=navigator.hardwareConcurrency;
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches||c.saveData||/(^|-)2g$/.test(c.effectiveType||'')||!('IntersectionObserver' in window))return;
+ d.classList.add('anim');
+ if(!(m&&m<4)&&!(n&&n<4)&&!/3g/.test(c.effectiveType||''))d.classList.add('anim-rica');
+})();
+</script>
+</head>
+<body>
+<div id="splash" role="status" aria-label="Abrindo a revista"><img src="avatar.png" alt="" width="600" height="464"><span class="sbar"><i></i></span></div>
+<header class="top">
+  <a class="brand" href="#">
+    <img src="avatar.png" alt="" width="600" height="464" class="logo">
+    <div><b id="navName">Revista PET-Saúde Clima</b><span>GAT 02 – Baturité</span></div>
+  </a>
+  <nav><a href="#recente">Edição atual</a><a href="#acervo">Acervo</a><a href="#sobre">Sobre</a></nav>
+</header>
+
+<main>
+<section class="feat band" id="recente" aria-label="Edição mais recente">
+  <svg class="topo-bg" viewBox="0 0 1440 720" preserveAspectRatio="xMidYMid slice" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"><path d="M0 40 L24 52 L48 62 L72 69 L96 71 L120 70 L144 67 L168 64 L192 61 L216 61 L240 61 L264 63 L288 63 L312 62 L336 58 L360 51 L384 44 L408 37 L432 32 L456 31 L480 33 L504 39 L528 45 L552 50 L576 52 L600 51 L624 46 L648 39 L672 32 L696 26 L720 21 L744 20 L768 20 L792 20 L816 20 L840 19 L864 15 L888 10 L912 6 L936 4 L960 6 L984 12 L1008 22 L1032 34 L1056 46 L1080 56 L1104 63 L1128 66 L1152 66 L1176 63 L1200 61 L1224 60 L1248 60 L1272 62 L1296 64 L1320 66 L1344 64 L1368 60 L1392 54 L1416 46 L1440 39"/><path d="M0 107 L24 115 L48 122 L72 126 L96 126 L120 121 L144 114 L168 105 L192 97 L216 91 L240 88 L264 89 L288 92 L312 95 L336 98 L360 98 L384 96 L408 93 L432 89 L456 85 L480 84 L504 85 L528 88 L552 90 L576 92 L600 90 L624 85 L648 77 L672 67 L696 58 L720 51 L744 47 L768 48 L792 53 L816 60 L840 67 L864 73 L888 77 L912 80 L936 82 L960 84 L984 88 L1008 95 L1032 103 L1056 111 L1080 119 L1104 124 L1128 124 L1152 121 L1176 114 L1200 106 L1224 98 L1248 93 L1272 91 L1296 91 L1320 94 L1344 98 L1368 100 L1392 101 L1416 99 L1440 95"/><path d="M0 154 L24 154 L48 155 L72 157 L96 157 L120 155 L144 151 L168 145 L192 138 L216 133 L240 130 L264 131 L288 135 L312 141 L336 147 L360 151 L384 152 L408 148 L432 142 L456 134 L480 126 L504 119 L528 115 L552 114 L576 114 L600 114 L624 114 L648 111 L672 108 L696 104 L720 101 L744 101 L768 104 L792 112 L816 123 L840 135 L864 146 L888 155 L912 160 L936 161 L960 160 L984 157 L1008 154 L1032 153 L1056 154 L1080 156 L1104 158 L1128 159 L1152 157 L1176 153 L1200 147 L1224 140 L1248 135 L1272 132 L1296 133 L1320 138 L1344 144 L1368 150 L1392 154 L1416 155 L1440 152"/><path d="M0 189 L24 184 L48 184 L72 186 L96 191 L120 195 L144 198 L168 198 L192 196 L216 192 L240 187 L264 184 L288 183 L312 184 L336 186 L360 188 L384 187 L408 184 L432 177 L456 168 L480 157 L504 149 L528 143 L552 141 L576 144 L600 150 L624 158 L648 165 L672 172 L696 175 L720 178 L744 180 L768 182 L792 186 L816 193 L840 201 L864 208 L888 215 L912 218 L936 217 L960 212 L984 204 L1008 196 L1032 190 L1056 186 L1080 186 L1104 188 L1128 193 L1152 197 L1176 200 L1200 200 L1224 198 L1248 194 L1272 190 L1296 187 L1320 187 L1344 188 L1368 191 L1392 193 L1416 192 L1440 188"/><path d="M0 234 L24 231 L48 230 L72 232 L96 237 L120 243 L144 248 L168 251 L192 250 L216 244 L240 236 L264 227 L288 219 L312 212 L336 209 L360 207 L384 208 L408 208 L432 207 L456 205 L480 202 L504 198 L528 196 L552 198 L576 203 L600 212 L624 224 L648 236 L672 246 L696 253 L720 256 L744 256 L768 253 L792 249 L816 246 L840 246 L864 247 L888 249 L912 252 L936 252 L960 251 L984 247 L1008 241 L1032 236 L1056 232 L1080 232 L1104 234 L1128 240 L1152 246 L1176 252 L1200 255 L1224 253 L1248 249 L1272 241 L1296 232 L1320 223 L1344 217 L1368 213 L1392 212 L1416 211 L1440 211"/><path d="M0 295 L24 290 L48 286 L72 283 L96 282 L120 282 L144 283 L168 284 L192 282 L216 276 L240 268 L264 258 L288 248 L312 240 L336 236 L360 237 L384 241 L408 249 L432 257 L456 265 L480 270 L504 274 L528 275 L552 277 L576 279 L600 284 L624 290 L648 298 L672 304 L696 309 L720 310 L744 308 L768 302 L792 294 L816 287 L840 282 L864 280 L888 282 L912 287 L936 292 L960 297 L984 299 L1008 299 L1032 297 L1056 293 L1080 289 L1104 286 L1128 286 L1152 287 L1176 289 L1200 289 L1224 287 L1248 281 L1272 273 L1296 262 L1320 251 L1344 243 L1368 238 L1392 237 L1416 241 L1440 247"/><path d="M0 346 L24 339 L48 330 L72 320 L96 311 L120 305 L144 302 L168 302 L192 302 L216 302 L240 302 L264 299 L288 296 L312 294 L336 293 L360 297 L384 303 L408 313 L432 325 L456 336 L480 345 L504 350 L528 351 L552 349 L576 345 L600 341 L624 338 L648 338 L672 340 L696 343 L720 346 L744 346 L768 345 L792 341 L816 336 L840 332 L864 330 L888 332 L912 336 L936 342 L960 348 L984 353 L1008 354 L1032 351 L1056 344 L1080 335 L1104 325 L1128 316 L1152 310 L1176 307 L1200 306 L1224 306 L1248 305 L1272 303 L1296 299 L1320 295 L1344 291 L1368 290 L1392 292 L1416 299 L1440 308"/><path d="M0 375 L24 368 L48 359 L72 349 L96 340 L120 333 L144 331 L168 334 L192 340 L216 348 L240 357 L264 364 L288 369 L312 371 L336 373 L360 374 L384 376 L408 381 L432 387 L456 393 L480 399 L504 402 L528 402 L552 398 L576 392 L600 385 L624 379 L648 376 L672 376 L696 380 L720 386 L744 392 L768 397 L792 399 L816 398 L840 395 L864 391 L888 387 L912 385 L936 384 L960 385 L984 386 L1008 385 L1032 381 L1056 373 L1080 364 L1104 353 L1128 343 L1152 335 L1176 332 L1200 334 L1224 339 L1248 346 L1272 354 L1296 360 L1320 364 L1344 366 L1368 367 L1392 368 L1416 371 L1440 376"/><path d="M0 397 L24 398 L48 397 L72 394 L96 392 L120 390 L144 391 L168 396 L192 404 L216 414 L240 426 L264 435 L288 442 L312 445 L336 444 L360 440 L384 436 L408 432 L432 430 L456 431 L480 434 L504 437 L528 440 L552 441 L576 439 L600 436 L624 433 L648 430 L672 430 L696 432 L720 438 L744 444 L768 450 L792 453 L816 452 L840 446 L864 438 L888 427 L912 417 L936 409 L960 404 L984 401 L1008 401 L1032 400 L1056 400 L1080 397 L1104 394 L1128 390 L1152 387 L1176 388 L1200 392 L1224 399 L1248 409 L1272 421 L1296 430 L1320 437 L1344 440 L1368 440 L1392 436 L1416 432 L1440 429"/><path d="M0 440 L24 449 L48 457 L72 464 L96 467 L120 469 L144 469 L168 470 L192 472 L216 477 L240 482 L264 488 L288 493 L312 495 L336 493 L360 489 L384 482 L408 476 L432 472 L456 471 L480 473 L504 479 L528 486 L552 493 L576 498 L600 499 L624 497 L648 493 L672 489 L696 485 L720 483 L744 482 L768 482 L792 481 L816 479 L840 473 L864 465 L888 455 L912 444 L936 435 L960 429 L984 429 L1008 432 L1032 438 L1056 446 L1080 454 L1104 459 L1128 462 L1152 463 L1176 464 L1200 465 L1224 468 L1248 472 L1272 479 L1296 485 L1320 490 L1344 492 L1368 491 L1392 486 L1416 480 L1440 474"/><path d="M0 504 L24 515 L48 525 L72 534 L96 538 L120 539 L144 536 L168 531 L192 526 L216 523 L240 522 L264 524 L288 528 L312 532 L336 535 L360 536 L384 535 L408 532 L432 530 L456 528 L480 530 L504 534 L528 539 L552 545 L576 550 L600 551 L624 548 L648 541 L672 531 L696 520 L720 509 L744 502 L768 497 L792 496 L816 496 L840 496 L864 495 L888 493 L912 489 L936 486 L960 485 L984 486 L1008 492 L1032 500 L1056 510 L1080 521 L1104 529 L1128 534 L1152 535 L1176 532 L1200 528 L1224 523 L1248 520 L1272 520 L1296 522 L1320 526 L1344 531 L1368 534 L1392 535 L1416 533 L1440 531"/><path d="M0 568 L24 572 L48 577 L72 582 L96 586 L120 586 L144 584 L168 579 L192 573 L216 568 L240 566 L264 567 L288 572 L312 579 L336 587 L360 594 L384 598 L408 598 L432 596 L456 591 L480 586 L504 582 L528 579 L552 578 L576 578 L600 576 L624 572 L648 566 L672 556 L696 546 L720 536 L744 528 L768 525 L792 526 L816 531 L840 539 L864 547 L888 554 L912 558 L936 560 L960 561 L984 560 L1008 561 L1032 564 L1056 568 L1080 574 L1104 580 L1128 583 L1152 584 L1176 582 L1200 577 L1224 571 L1248 566 L1272 564 L1296 565 L1320 570 L1344 578 L1368 586 L1392 593 L1416 597 L1440 598"/><path d="M0 617 L24 614 L48 615 L72 618 L96 623 L120 628 L144 631 L168 632 L192 631 L216 629 L240 628 L264 628 L288 630 L312 635 L336 641 L360 646 L384 649 L408 648 L432 643 L456 634 L480 623 L504 611 L528 602 L552 595 L576 592 L600 591 L624 591 L648 592 L672 591 L696 589 L720 586 L744 584 L768 583 L792 586 L816 592 L840 601 L864 611 L888 620 L912 626 L936 629 L960 627 L984 623 L1008 618 L1032 614 L1056 612 L1080 613 L1104 616 L1128 621 L1152 626 L1176 629 L1200 630 L1224 629 L1248 627 L1272 626 L1296 627 L1320 630 L1344 636 L1368 642 L1392 649 L1416 652 L1440 652"/><path d="M0 665 L24 662 L48 661 L72 665 L96 672 L120 680 L144 689 L168 695 L192 698 L216 697 L240 693 L264 688 L288 682 L312 678 L336 675 L360 674 L384 673 L408 670 L432 666 L456 658 L480 648 L504 638 L528 629 L552 623 L576 622 L600 625 L624 632 L648 640 L672 648 L696 654 L720 657 L744 658 L768 657 L792 656 L816 656 L840 659 L864 663 L888 668 L912 673 L936 676 L960 675 L984 672 L1008 667 L1032 662 L1056 659 L1080 659 L1104 663 L1128 670 L1152 679 L1176 687 L1200 694 L1224 697 L1248 697 L1272 694 L1296 690 L1320 685 L1344 682 L1368 681 L1392 680 L1416 680 L1440 677"/></svg>
+  <svg class="topo" viewBox="0 0 300 300" style="top:calc(var(--hh,92px) - 30px);right:-60px;width:clamp(220px,30vw,380px);opacity:.35" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6">
+    <path d="M40 150c0-60 50-110 115-105s110 55 105 115-60 100-120 95S40 210 40 150Z"/>
+    <path d="M70 150c0-45 38-82 86-78s82 42 78 86-45 74-90 70-74-33-74-78Z"/>
+    <path d="M100 152c0-30 25-54 57-51s54 28 51 57-30 49-60 46-48-22-48-52Z"/>
+    <path d="M130 154c0-15 13-27 29-25s27 14 25 29-15 24-30 23-24-12-24-27Z"/>
+  </svg>
+  <div class="wrap" id="featBody"></div>
+</section>
+
+<section class="acervo band" id="acervo">
+  <svg class="topo-ac" viewBox="0 0 1440 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M0 40 L24 52 L48 62 L72 69 L96 71 L120 70 L144 67 L168 64 L192 61 L216 61 L240 61 L264 63 L288 63 L312 62 L336 58 L360 51 L384 44 L408 37 L432 32 L456 31 L480 33 L504 39 L528 45 L552 50 L576 52 L600 51 L624 46 L648 39 L672 32 L696 26 L720 21 L744 20 L768 20 L792 20 L816 20 L840 19 L864 15 L888 10 L912 6 L936 4 L960 6 L984 12 L1008 22 L1032 34 L1056 46 L1080 56 L1104 63 L1128 66 L1152 66 L1176 63 L1200 61 L1224 60 L1248 60 L1272 62 L1296 64 L1320 66 L1344 64 L1368 60 L1392 54 L1416 46 L1440 39"/><path d="M0 107 L24 115 L48 122 L72 126 L96 126 L120 121 L144 114 L168 105 L192 97 L216 91 L240 88 L264 89 L288 92 L312 95 L336 98 L360 98 L384 96 L408 93 L432 89 L456 85 L480 84 L504 85 L528 88 L552 90 L576 92 L600 90 L624 85 L648 77 L672 67 L696 58 L720 51 L744 47 L768 48 L792 53 L816 60 L840 67 L864 73 L888 77 L912 80 L936 82 L960 84 L984 88 L1008 95 L1032 103 L1056 111 L1080 119 L1104 124 L1128 124 L1152 121 L1176 114 L1200 106 L1224 98 L1248 93 L1272 91 L1296 91 L1320 94 L1344 98 L1368 100 L1392 101 L1416 99 L1440 95"/><path d="M0 154 L24 154 L48 155 L72 157 L96 157 L120 155 L144 151 L168 145 L192 138 L216 133 L240 130 L264 131 L288 135 L312 141 L336 147 L360 151 L384 152 L408 148 L432 142 L456 134 L480 126 L504 119 L528 115 L552 114 L576 114 L600 114 L624 114 L648 111 L672 108 L696 104 L720 101 L744 101 L768 104 L792 112 L816 123 L840 135 L864 146 L888 155 L912 160 L936 161 L960 160 L984 157 L1008 154 L1032 153 L1056 154 L1080 156 L1104 158 L1128 159 L1152 157 L1176 153 L1200 147 L1224 140 L1248 135 L1272 132 L1296 133 L1320 138 L1344 144 L1368 150 L1392 154 L1416 155 L1440 152"/><path d="M0 189 L24 184 L48 184 L72 186 L96 191 L120 195 L144 198 L168 198 L192 196 L216 192 L240 187 L264 184 L288 183 L312 184 L336 186 L360 188 L384 187 L408 184 L432 177 L456 168 L480 157 L504 149 L528 143 L552 141 L576 144 L600 150 L624 158 L648 165 L672 172 L696 175 L720 178 L744 180 L768 182 L792 186 L816 193 L840 201 L864 208 L888 215 L912 218 L936 217 L960 212 L984 204 L1008 196 L1032 190 L1056 186 L1080 186 L1104 188 L1128 193 L1152 197 L1176 200 L1200 200 L1224 198 L1248 194 L1272 190 L1296 187 L1320 187 L1344 188 L1368 191 L1392 193 L1416 192 L1440 188"/><path d="M0 234 L24 231 L48 230 L72 232 L96 237 L120 243 L144 248 L168 251 L192 250 L216 244 L240 236 L264 227 L288 219 L312 212 L336 209 L360 207 L384 208 L408 208 L432 207 L456 205 L480 202 L504 198 L528 196 L552 198 L576 203 L600 212 L624 224 L648 236 L672 246 L696 253 L720 256 L744 256 L768 253 L792 249 L816 246 L840 246 L864 247 L888 249 L912 252 L936 252 L960 251 L984 247 L1008 241 L1032 236 L1056 232 L1080 232 L1104 234 L1128 240 L1152 246 L1176 252 L1200 255 L1224 253 L1248 249 L1272 241 L1296 232 L1320 223 L1344 217 L1368 213 L1392 212 L1416 211 L1440 211"/><path d="M0 295 L24 290 L48 286 L72 283 L96 282 L120 282 L144 283 L168 284 L192 282 L216 276 L240 268 L264 258 L288 248 L312 240 L336 236 L360 237 L384 241 L408 249 L432 257 L456 265 L480 270 L504 274 L528 275 L552 277 L576 279 L600 284 L624 290 L648 298 L672 304 L696 309 L720 310 L744 308 L768 302 L792 294 L816 287 L840 282 L864 280 L888 282 L912 287 L936 292 L960 297 L984 299 L1008 299 L1032 297 L1056 293 L1080 289 L1104 286 L1128 286 L1152 287 L1176 289 L1200 289 L1224 287 L1248 281 L1272 273 L1296 262 L1320 251 L1344 243 L1368 238 L1392 237 L1416 241 L1440 247"/><path d="M0 346 L24 339 L48 330 L72 320 L96 311 L120 305 L144 302 L168 302 L192 302 L216 302 L240 302 L264 299 L288 296 L312 294 L336 293 L360 297 L384 303 L408 313 L432 325 L456 336 L480 345 L504 350 L528 351 L552 349 L576 345 L600 341 L624 338 L648 338 L672 340 L696 343 L720 346 L744 346 L768 345 L792 341 L816 336 L840 332 L864 330 L888 332 L912 336 L936 342 L960 348 L984 353 L1008 354 L1032 351 L1056 344 L1080 335 L1104 325 L1128 316 L1152 310 L1176 307 L1200 306 L1224 306 L1248 305 L1272 303 L1296 299 L1320 295 L1344 291 L1368 290 L1392 292 L1416 299 L1440 308"/></svg>
+  <div class="wrap">
+    <div class="head">
+      <div><p class="sub">Biblioteca</p><h2>Todas as edições</h2></div>
+      <div class="stats"><div><strong id="sEd">0</strong>edições</div><div><strong id="sArt">0</strong>textos publicados</div></div>
+    </div>
+    <div class="tools">
+      <input id="q" type="search" placeholder="Buscar por título, tema, autor ou palavra-chave" aria-label="Buscar edições">
+      <div class="chips" id="years" aria-label="Filtrar por ano"></div>
+    </div>
+    <div id="lib"><p class="note">Carregando o acervo…</p></div>
+  </div>
+</section>
+
+<section class="sobre band" id="sobre">
+  <svg class="onda" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60V28C180 4 360 0 540 14s360 40 540 34 270-30 360-40V60Z"/></svg>
+  <svg class="topo-so" viewBox="0 0 1440 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M0 189 L24 184 L48 184 L72 186 L96 191 L120 195 L144 198 L168 198 L192 196 L216 192 L240 187 L264 184 L288 183 L312 184 L336 186 L360 188 L384 187 L408 184 L432 177 L456 168 L480 157 L504 149 L528 143 L552 141 L576 144 L600 150 L624 158 L648 165 L672 172 L696 175 L720 178 L744 180 L768 182 L792 186 L816 193 L840 201 L864 208 L888 215 L912 218 L936 217 L960 212 L984 204 L1008 196 L1032 190 L1056 186 L1080 186 L1104 188 L1128 193 L1152 197 L1176 200 L1200 200 L1224 198 L1248 194 L1272 190 L1296 187 L1320 187 L1344 188 L1368 191 L1392 193 L1416 192 L1440 188"/><path d="M0 234 L24 231 L48 230 L72 232 L96 237 L120 243 L144 248 L168 251 L192 250 L216 244 L240 236 L264 227 L288 219 L312 212 L336 209 L360 207 L384 208 L408 208 L432 207 L456 205 L480 202 L504 198 L528 196 L552 198 L576 203 L600 212 L624 224 L648 236 L672 246 L696 253 L720 256 L744 256 L768 253 L792 249 L816 246 L840 246 L864 247 L888 249 L912 252 L936 252 L960 251 L984 247 L1008 241 L1032 236 L1056 232 L1080 232 L1104 234 L1128 240 L1152 246 L1176 252 L1200 255 L1224 253 L1248 249 L1272 241 L1296 232 L1320 223 L1344 217 L1368 213 L1392 212 L1416 211 L1440 211"/><path d="M0 295 L24 290 L48 286 L72 283 L96 282 L120 282 L144 283 L168 284 L192 282 L216 276 L240 268 L264 258 L288 248 L312 240 L336 236 L360 237 L384 241 L408 249 L432 257 L456 265 L480 270 L504 274 L528 275 L552 277 L576 279 L600 284 L624 290 L648 298 L672 304 L696 309 L720 310 L744 308 L768 302 L792 294 L816 287 L840 282 L864 280 L888 282 L912 287 L936 292 L960 297 L984 299 L1008 299 L1032 297 L1056 293 L1080 289 L1104 286 L1128 286 L1152 287 L1176 289 L1200 289 L1224 287 L1248 281 L1272 273 L1296 262 L1320 251 L1344 243 L1368 238 L1392 237 L1416 241 L1440 247"/><path d="M0 346 L24 339 L48 330 L72 320 L96 311 L120 305 L144 302 L168 302 L192 302 L216 302 L240 302 L264 299 L288 296 L312 294 L336 293 L360 297 L384 303 L408 313 L432 325 L456 336 L480 345 L504 350 L528 351 L552 349 L576 345 L600 341 L624 338 L648 338 L672 340 L696 343 L720 346 L744 346 L768 345 L792 341 L816 336 L840 332 L864 330 L888 332 L912 336 L936 342 L960 348 L984 353 L1008 354 L1032 351 L1056 344 L1080 335 L1104 325 L1128 316 L1152 310 L1176 307 L1200 306 L1224 306 L1248 305 L1272 303 L1296 299 L1320 295 L1344 291 L1368 290 L1392 292 L1416 299 L1440 308"/><path d="M0 375 L24 368 L48 359 L72 349 L96 340 L120 333 L144 331 L168 334 L192 340 L216 348 L240 357 L264 364 L288 369 L312 371 L336 373 L360 374 L384 376 L408 381 L432 387 L456 393 L480 399 L504 402 L528 402 L552 398 L576 392 L600 385 L624 379 L648 376 L672 376 L696 380 L720 386 L744 392 L768 397 L792 399 L816 398 L840 395 L864 391 L888 387 L912 385 L936 384 L960 385 L984 386 L1008 385 L1032 381 L1056 373 L1080 364 L1104 353 L1128 343 L1152 335 L1176 332 L1200 334 L1224 339 L1248 346 L1272 354 L1296 360 L1320 364 L1344 366 L1368 367 L1392 368 L1416 371 L1440 376"/><path d="M0 397 L24 398 L48 397 L72 394 L96 392 L120 390 L144 391 L168 396 L192 404 L216 414 L240 426 L264 435 L288 442 L312 445 L336 444 L360 440 L384 436 L408 432 L432 430 L456 431 L480 434 L504 437 L528 440 L552 441 L576 439 L600 436 L624 433 L648 430 L672 430 L696 432 L720 438 L744 444 L768 450 L792 453 L816 452 L840 446 L864 438 L888 427 L912 417 L936 409 L960 404 L984 401 L1008 401 L1032 400 L1056 400 L1080 397 L1104 394 L1128 390 L1152 387 L1176 388 L1200 392 L1224 399 L1248 409 L1272 421 L1296 430 L1320 437 L1344 440 L1368 440 L1392 436 L1416 432 L1440 429"/><path d="M0 440 L24 449 L48 457 L72 464 L96 467 L120 469 L144 469 L168 470 L192 472 L216 477 L240 482 L264 488 L288 493 L312 495 L336 493 L360 489 L384 482 L408 476 L432 472 L456 471 L480 473 L504 479 L528 486 L552 493 L576 498 L600 499 L624 497 L648 493 L672 489 L696 485 L720 483 L744 482 L768 482 L792 481 L816 479 L840 473 L864 465 L888 455 L912 444 L936 435 L960 429 L984 429 L1008 432 L1032 438 L1056 446 L1080 454 L1104 459 L1128 462 L1152 463 L1176 464 L1200 465 L1224 468 L1248 472 L1272 479 L1296 485 L1320 490 L1344 492 L1368 491 L1392 486 L1416 480 L1440 474"/><path d="M0 504 L24 515 L48 525 L72 534 L96 538 L120 539 L144 536 L168 531 L192 526 L216 523 L240 522 L264 524 L288 528 L312 532 L336 535 L360 536 L384 535 L408 532 L432 530 L456 528 L480 530 L504 534 L528 539 L552 545 L576 550 L600 551 L624 548 L648 541 L672 531 L696 520 L720 509 L744 502 L768 497 L792 496 L816 496 L840 496 L864 495 L888 493 L912 489 L936 486 L960 485 L984 486 L1008 492 L1032 500 L1056 510 L1080 521 L1104 529 L1128 534 L1152 535 L1176 532 L1200 528 L1224 523 L1248 520 L1272 520 L1296 522 L1320 526 L1344 531 L1368 534 L1392 535 L1416 533 L1440 531"/><path d="M0 568 L24 572 L48 577 L72 582 L96 586 L120 586 L144 584 L168 579 L192 573 L216 568 L240 566 L264 567 L288 572 L312 579 L336 587 L360 594 L384 598 L408 598 L432 596 L456 591 L480 586 L504 582 L528 579 L552 578 L576 578 L600 576 L624 572 L648 566 L672 556 L696 546 L720 536 L744 528 L768 525 L792 526 L816 531 L840 539 L864 547 L888 554 L912 558 L936 560 L960 561 L984 560 L1008 561 L1032 564 L1056 568 L1080 574 L1104 580 L1128 583 L1152 584 L1176 582 L1200 577 L1224 571 L1248 566 L1272 564 L1296 565 L1320 570 L1344 578 L1368 586 L1392 593 L1416 597 L1440 598"/></svg>
+  <div class="wrap">
+    <div class="sintro">
+      <p class="sub">Sobre a revista</p>
+      <h2>Clima e saúde em revista</h2>
+      <p id="aboutTxt">Publicação bimestral produzida pelo GAT 02 – Baturité do PET-Saúde Clima, reunindo estudantes, preceptores e tutores em torno de um tema: a saúde em um planeta que esquenta.</p>
+    </div>
+    <div class="sinfo">
+      <div class="card"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></span><div><h3>Seis edições por ano</h3><p>O acervo é organizado por ano, com uma edição a cada bimestre, de janeiro–fevereiro a novembro–dezembro.</p></div></div>
+      <div class="card"><span class="ico az"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.5C10 5 7 4.5 3.5 5v13c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V5C17 4.5 14 5 12 6.5Z"/><path d="M12 6.5v13"/></svg></span><div><h3>Como ler</h3><p>Clique em uma capa para ver o resumo, o sumário e os autores, e leia a edição completa folheando as páginas.</p></div></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="band"><div class="wrap" style="align-items:center"><span style="display:flex;align-items:center;gap:14px;flex-wrap:wrap"><img src="avatar.png" alt="" width="600" height="464" style="height:40px;width:auto"><span><b id="footName">Revista PET-Saúde Clima</b> · GAT 02 – Baturité</span></span><span>Educação • Saúde • Clima</span></div></footer>
+
+<dialog id="dShare"><div class="dlg">
+  <div class="dhead"><h3 style="font-size:24px">Compartilhar edição</h3><button class="x" data-close aria-label="Fechar">×</button></div>
+  <p id="shTxt" style="margin:0"></p>
+  <div class="opts"><a class="btn btn-v" id="shWa" href="#" target="_blank" rel="noopener">Enviar pelo WhatsApp</a><button class="btn btn-o" id="shCopy">Copiar link</button></div>
+  <p class="url" id="shUrl"></p>
+</div></dialog>
+<dialog id="dView"><div class="dlg" id="viewBody"></div></dialog>
+
+<div id="reader" role="dialog" aria-modal="true" aria-label="Leitor da revista">
+  <div class="bar"><b id="rTitle"></b><span class="count" id="rCount"></span><a class="btn rb" id="rPdf" href="#" download><span class="lg">Baixar </span>PDF</a><button class="rb" id="rClose" aria-label="Fechar o leitor">Fechar ×</button></div>
+  <div class="stagebk"><button class="nav prev" id="rPrev" aria-label="Página anterior">‹</button><div id="bookHost"></div><div class="msg" id="rMsg"></div><button class="nav next" id="rNext" aria-label="Próxima página">›</button></div>
+</div>
+
+<script>
+{
+// Planilha dos autores (compartilhada como "qualquer pessoa com o link pode ver")
+const SHEET='1cJzm6-WRaHJM1LKZkfmHax-S49CUmhuwlcnds74qnkc';
+const csvUrl=tab=>`https://docs.google.com/spreadsheets/d/${SHEET}/gviz/tq?tqx=out:csv&headers=1&sheet=${encodeURIComponent(tab)}`;
+const $=i=>document.getElementById(i);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const BIM=['Jan–Fev','Mar–Abr','Mai–Jun','Jul–Ago','Set–Out','Nov–Dez'];
+const BIMLONGO=['janeiro–fevereiro','março–abril','maio–junho','julho–agosto','setembro–outubro','novembro–dezembro'];
+// Cores das capas ilustradas (usadas só quando a edição ainda não tem PDF)
+const CORES={verde:'#67AD43',azul:'#3DADC0',turquesa:'#2a8f9f',grafite:'#2f3d33',coral:'#e07a5f',amarelo:'#d9a62e',roxo:'#6b5b95',vinho:'#9c3d54'};
+const COLORS=Object.values(CORES);
+const MOT={
+ sol:'<circle cx="50" cy="50" r="20" fill="#FFFFF9"/><g stroke="#FFFFF9" stroke-width="5" stroke-linecap="round"><path d="M50 14v10M50 76v10M14 50h10M76 50h10M25 25l7 7M68 68l7 7M75 25l-7 7M32 68l-7 7"/></g>',
+ chuva:'<path d="M28 52a16 16 0 0 1 4-31 20 20 0 0 1 38 4 14 14 0 0 1 2 27Z" fill="#FFFFF9"/><g stroke="#FFFFF9" stroke-width="5" stroke-linecap="round"><path d="M34 64l-5 14M50 64l-5 14M66 64l-5 14"/></g>',
+ agua:'<g fill="none" stroke="#FFFFF9" stroke-width="6" stroke-linecap="round"><path d="M10 40q10-12 20 0t20 0t20 0t20 0"/><path d="M10 58q10-12 20 0t20 0t20 0t20 0" opacity=".75"/><path d="M10 76q10-12 20 0t20 0t20 0t20 0" opacity=".5"/></g>',
+ folha:'<path d="M24 78C20 40 46 18 82 18c0 36-22 62-58 60Z" fill="#FFFFF9"/><path d="M28 74L66 34" stroke="currentColor" stroke-width="4" stroke-linecap="round" opacity=".5"/>',
+ termometro:'<rect x="42" y="12" width="16" height="56" rx="8" fill="#FFFFF9"/><circle cx="50" cy="74" r="14" fill="#FFFFF9"/><rect x="46" y="34" width="8" height="40" rx="4" fill="currentColor"/><circle cx="50" cy="74" r="9" fill="currentColor"/>',
+ saude:'<path d="M50 84C22 64 12 50 12 36a18 18 0 0 1 38-6 18 18 0 0 1 38 6c0 14-10 28-38 48Z" fill="#FFFFF9"/><path d="M6 52h26l6-12 8 24 8-34 7 22h33" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>'
+};
+const EX=[
+ {numero:1,titulo:'Calor extremo e as cidades',ano:2027,bim:0,cor:CORES.verde,motivo:'termometro'},
+ {numero:2,titulo:'Água, enchentes e doenças',ano:2027,bim:1,cor:CORES.azul,motivo:'chuva'},
+ {numero:3,titulo:'Ar que respiramos',ano:2027,bim:2,cor:CORES.turquesa,motivo:'agua'},
+ {numero:4,titulo:'Saúde mental e clima',ano:2027,bim:3,cor:CORES.grafite,motivo:'saude'}
+];
+const S={eds:[],cfg:{},q:'',ano:'',loaded:false,err:false};
+const norm=s=>String(s??'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim();
+const nome=()=>S.cfg.nome||'Revista PET-Saúde Clima';
+const short=()=>{const n=nome();return n.length>24?'PET-Saúde Clima':n};
+
+function parseCSV(t){
+  const rows=[];let row=[],f='',q=false;
+  for(let i=0;i<t.length;i++){const c=t[i];
+    if(q){if(c=='"'){if(t[i+1]=='"'){f+='"';i++}else q=false}else f+=c}
+    else if(c=='"')q=true;else if(c==','){row.push(f);f=''}
+    else if(c=='\n'||c=='\r'){if(c=='\r'&&t[i+1]=='\n')i++;row.push(f);rows.push(row);row=[];f=''}
+    else f+=c}
+  if(f||row.length){row.push(f);rows.push(row)}
+  return rows;
+}
+const driveId=u=>{const m=String(u||'').match(/\/d\/([A-Za-z0-9_-]{10,})|[?&]id=([A-Za-z0-9_-]{10,})/);return m?(m[1]||m[2]):''};
+const okUrl=u=>/^https:\/\//.test(String(u||'').trim());
+const pdfUrl=e=>{const id=driveId(e.pdf);return id?`https://drive.google.com/file/d/${id}/view`:(okUrl(e.pdf)?e.pdf.trim():'')};
+const thumb=u=>{const id=driveId(u);return id?`https://drive.google.com/thumbnail?id=${id}&sz=w1000`:''};
+const capaUrl=e=>thumb(e.capa)||thumb(e.pdf);
+
+function toEd(h,r,i){
+  const g=k=>{const j=h.findIndex(x=>norm(x).startsWith(k));return j<0?'':(r[j]||'').trim()};
+  const bim=['jan','mar','mai','jul','set','nov'].indexOf(norm(g('bimestre')).slice(0,3));
+  return {id:'n'+(parseInt(g('numero'))||i),numero:parseInt(g('numero'))||'',titulo:g('titulo'),ano:parseInt(g('ano'))||'',bim,
+    tema:g('palavras'),resumo:g('resumo'),autores:g('autores'),sumario:g('sumario'),
+    cor:CORES[norm(g('cor'))]||COLORS[i%COLORS.length],motivo:norm(g('ilustra')).replace(/[^a-z]/g,'')||'folha',
+    pdf:g('link do pdf'),capa:g('link da imagem'),pub:norm(g('publicar'))};
+}
+const sumList=e=>String(e.sumario||'').split(/[;\n]/).map(x=>x.trim()).filter(Boolean);
+const tagList=e=>String(e.tema||'').split(',').map(x=>x.trim()).filter(Boolean);
+const quando=e=>`Edição ${e.numero} · ${BIMLONGO[e.bim]||''} de ${e.ano}`;
+
+function cover(e,big){
+  const c=COLORS.includes(e.cor)?e.cor:COLORS[0];
+  const cu=capaUrl(e);
+  const img=cu?`<img src="${esc(cu)}" alt="Capa da edição ${esc(e.numero)}" referrerpolicy="no-referrer" loading="lazy">`:'';
+  return `<div class="cover${big?' big':''}${cu?' real':''}" style="background:${c};color:${c}">${img}
+   <div class="ct"><span>${esc(short())}</span><span>Nº ${esc(e.numero)}</span></div>
+   <svg viewBox="0 0 100 100" aria-hidden="true">${MOT[e.motivo]||MOT.folha}</svg>
+   <div class="t">${esc(e.titulo)}<i>${esc(BIM[e.bim]||'')} ${esc(e.ano)}</i></div></div>`;
+}
+// se a imagem da capa não carregar, mostra a capa ilustrada
+document.addEventListener('error',ev=>{const t=ev.target;if(t.tagName==='IMG'&&t.parentElement?.classList.contains('real'))t.parentElement.classList.remove('real')},true);
+function book(e,ex){
+  return `<${ex?'div':'button'} class="book${ex?' ex':''}" ${ex?'':`data-id="${esc(e.id)}" aria-label="Edição ${esc(e.numero)}: ${esc(e.titulo)}"`}>${cover(e)}
+   <div class="meta"><b>Edição ${esc(e.numero)}</b>${esc(BIM[e.bim]||'')} ${esc(e.ano)}</div></${ex?'div':'button'}>`;
+}
+const shareBtn=e=>`<button class="btn btn-s" data-share="${esc(e.id)}">Compartilhar</button>`;
+const BASE=new URL(document.baseURI).pathname;
+const edLink=e=>location.origin+BASE+'edicao/'+e.numero+'/';
+async function shareEd(e){
+  const url=edLink(e),text=`${nome()}, edição ${e.numero}: ${e.titulo}`;
+  if(navigator.share&&matchMedia('(pointer:coarse)').matches){try{await navigator.share({title:text,text,url});return}catch(err){if(err?.name==='AbortError')return}}
+  $('shTxt').textContent=text;$('shUrl').textContent=url;
+  $('shWa').href='https://wa.me/?text='+encodeURIComponent(text+'\n'+url);
+  $('shCopy').textContent='Copiar link';$('shCopy').onclick=async()=>{try{await navigator.clipboard.writeText(url);$('shCopy').textContent='Link copiado'}catch{$('shCopy').textContent='Selecione o link abaixo e copie'}};
+  $('dShare').showModal();
+}
+const readBtn=(e,cls)=>pdfUrl(e)?`<button class="btn ${cls}" data-read="${esc(e.id)}">Ler a edição</button>`:'<span class="note">O PDF desta edição ainda não foi anexado.</span>';
+
+function renderFeat(){
+  const f=$('featBody');
+  const latest=[...S.eds].sort((a,b)=>b.ano-a.ano||b.bim-a.bim||b.numero-a.numero)[0];
+  if(!latest){
+    f.innerHTML=`<div class="stage"><div class="blob"></div><div class="book ex">${cover(EX[0],1)}</div></div>
+     <div><p class="sub">Edição mais recente</p><h1>${S.loaded?'A primeira edição chega em breve':'Abrindo a revista…'}</h1>
+     <p class="lead">${S.err?'Não foi possível carregar o acervo agora. Tente recarregar a página em alguns minutos.':'Aqui vai aparecer sempre a edição mais nova da revista, com a capa, o resumo e o link para ler.'}</p>
+     <p class="note">Capa de exemplo.</p></div>`;
+    return;
+  }
+  const sum=sumList(latest),tags=tagList(latest);
+  f.innerHTML=`<div class="stage"><div class="blob"></div><button class="book" data-id="${esc(latest.id)}" aria-label="Ver detalhes da edição ${esc(latest.numero)}">${cover(latest,1)}</button></div>
+   <div><p class="sub">Edição mais recente</p>
+    <h1>${esc(latest.titulo)}</h1>
+    <p class="when">${esc(quando(latest))}</p>
+    ${tags.length?`<div class="tags">${tags.map(t=>`<span class="tag">${esc(t)}</span>`).join('')}</div>`:''}
+    ${latest.resumo?`<p class="lead">${esc(latest.resumo)}</p>`:''}
+    ${sum.length?`<div class="nesta"><p class="k">Nesta edição</p><ol>${sum.slice(0,6).map(s=>`<li>${esc(s)}</li>`).join('')}</ol>${sum.length>6?`<p class="note">e mais ${sum.length-6} textos nesta edição</p>`:''}</div>`:''}
+    <div class="btn-row">${readBtn(latest,'btn-v')}${shareBtn(latest)}<a class="btn btn-o" href="#acervo">Ver edições anteriores</a></div></div>`;
+}
+function match(e){
+  if(S.ano&&String(e.ano)!==S.ano)return false;
+  if(!S.q)return true;
+  const h=norm([e.titulo,e.tema,e.autores,e.resumo,e.sumario,'edicao '+e.numero].join(' '));
+  return S.q.split(/\s+/).every(w=>h.includes(w));
+}
+function render(){
+  const n=nome();
+  for(const i of['navName','footName'])$(i).textContent=n;
+  document.title=n;
+  if(S.cfg.sobre)$('aboutTxt').textContent=S.cfg.sobre;
+  renderFeat();
+  const eds=[...S.eds].sort((a,b)=>b.ano-a.ano||a.bim-b.bim||a.numero-b.numero);
+  $('sEd').textContent=eds.length;
+  $('sArt').textContent=eds.reduce((s,e)=>s+sumList(e).length,0);
+  const years=[...new Set(eds.map(e=>String(e.ano)))].sort().reverse();
+  $('years').innerHTML=years.length>1?['',...years].map(y=>`<button class="chip" data-y="${esc(y)}" aria-pressed="${S.ano===y}">${y?esc(y):'Todos os anos'}</button>`).join(''):'';
+  const lib=$('lib');
+  if(!eds.length){
+    lib.innerHTML=`<p class="note">${S.loaded?'Assim o acervo vai ficar quando as edições forem publicadas (capas de exemplo).':'Carregando o acervo…'}</p><div class="row">${EX.map(e=>book(e,1)).join('')}</div>`;
+    return;
+  }
+  const vis=eds.filter(match);
+  if(!vis.length){lib.innerHTML=`<h3 style="font-size:26px;margin-top:28px">Nenhuma edição encontrada</h3><p>Tente outra palavra ou limpe os filtros.</p>`;return}
+  const by={};vis.forEach(e=>(by[e.ano]??=[]).push(e));
+  lib.innerHTML=Object.keys(by).sort().reverse().map(y=>`<section class="year"><h3>${esc(y)} <small>${by[y].length} ${by[y].length>1?'edições':'edição'}</small></h3>
+    <div class="row">${by[y].map(e=>book(e)).join('')}</div></section>`).join('');
+}
+function openView(id){
+  const e=S.eds.find(x=>x.id===id);if(!e)return;
+  const sum=sumList(e),tags=tagList(e);
+  $('viewBody').innerHTML=`<button class="x xabs" data-close aria-label="Fechar">×</button>
+   <div class="det">
+    <div class="dcov">${cover(e,1)}</div>
+    <div class="dhd"><p class="sub">${esc(quando(e))}</p><h2>${esc(e.titulo)}</h2>
+     ${tags.length?`<div class="tags">${tags.map(t=>`<span class="tag">${esc(t)}</span>`).join('')}</div>`:''}</div>
+    <div class="dact">${readBtn(e,'btn-v')}${shareBtn(e)}</div>
+    <div class="dbody">
+     ${e.resumo?`<p class="dres">${esc(e.resumo)}</p>`:''}
+     <div class="dcards">
+      ${sum.length?`<div class="dcard"><p class="k">Nesta edição</p><ol>${sum.map(s=>`<li>${esc(s)}</li>`).join('')}</ol></div>`:''}
+      ${e.autores?`<div class="dcard"><p class="k">Autores</p><p>${esc(e.autores)}</p></div>`:''}
+     </div>
+    </div>
+   </div>`;
+  if(!$('dView').open)$('dView').showModal();
+  $('viewBody').scrollTop=0;
+  const want=BASE+'edicao/'+e.numero+'/';if(location.pathname!==want)history.replaceState(null,'',want);
+}
+document.addEventListener('click',ev=>{
+  const t=ev.target.closest('button');if(!t)return;
+  if(t.dataset.close!==undefined){t.closest('dialog').close();return}
+  if(t.dataset.share){const e=S.eds.find(x=>x.id===t.dataset.share);return e&&shareEd(e)}
+  if(t.dataset.read){const e=S.eds.find(x=>x.id===t.dataset.read);if($('dView').open)$('dView').close();return e&&openReader(e)}
+  if(t.dataset.id)return openView(t.dataset.id);
+  if(t.dataset.y!==undefined){S.ano=t.dataset.y;render()}
+});
+$('dView').addEventListener('close',()=>{if(/\/edicao\/\d+\/?$/.test(location.pathname)||/^#n\d+$/.test(location.hash))history.replaceState(null,'',BASE)});
+$('q').addEventListener('input',e=>{S.q=norm(e.target.value);render()});
+function route(){const p=location.pathname.match(/\/edicao\/(\d+)\/?$/),h=location.hash.match(/^#n(\d+)$/);const n=p?p[1]:h?h[1]:null;if(n&&S.eds.some(e=>e.id==='n'+n))openView('n'+n)}
+addEventListener('hashchange',route);
+/* links internos (menu, logo, "Ver edições anteriores"): rolagem suave em vez de pular */
+document.addEventListener('click',ev=>{
+  const a=ev.target.closest('a[href^="#"]');if(!a||ev.defaultPrevented||ev.metaKey||ev.ctrlKey||ev.shiftKey)return;
+  const h=a.getAttribute('href');if(/^#n\d+$/.test(h))return;
+  const alvo=h==='#'?null:document.getElementById(h.slice(1));if(h!=='#'&&!alvo)return;
+  if(a.closest('dialog,#reader'))return;
+  ev.preventDefault();
+  const suave=matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth';
+  if(alvo)alvo.scrollIntoView({behavior:suave,block:'start'});else scrollTo({top:0,behavior:suave});
+  history.replaceState(history.state,'',location.pathname+(alvo&&alvo.id!=='recente'?h:''));
+});
+
+// ---------- Leitor com páginas virando ----------
+// O PDF é lido da cópia que a publicação automática do GitHub guarda no site (pasta pdf/).
+const R={cache:{},ed:null,flip:null,cur:0,pages:null,links:null,ratio:.707};
+const loadJs=src=>new Promise((ok,no)=>{if(document.querySelector(`script[src="${src}"]`))return ok();const x=document.createElement('script');x.src=src;x.onload=ok;x.onerror=no;document.head.appendChild(x)});
+// Baixa o PDF direto do Google Drive (o arquivo é baixado sem abrir a página do Drive)
+const dlUrl=e=>{const id=driveId(e.pdf);return id?`https://drive.usercontent.google.com/download?id=${id}&export=download&confirm=t`:pdfUrl(e)};
+const dlName=e=>`Revista-PET-Saude-Clima-Edicao-${e.numero}.pdf`;
+// Cópia do PDF guardada no próprio site pela publicação automática do GitHub (pasta pdf/)
+const pdfSrc=e=>{const id=driveId(e.pdf);return id?BASE+'pdf/'+id+'.pdf':e.pdf};
+// Links do PDF (para sites e para outras páginas da revista), recriados por cima de cada página
+async function pageLinks(doc,pg,v1){
+  const out=[];
+  for(const a of await pg.getAnnotations()){
+    if(a.subtype!=='Link'||!a.rect)continue;
+    const r=v1.convertToViewportRectangle(a.rect);
+    const x=Math.min(r[0],r[2]),y=Math.min(r[1],r[3]),w=Math.abs(r[2]-r[0]),h=Math.abs(r[3]-r[1]);
+    const box={x:x/v1.width,y:y/v1.height,w:w/v1.width,h:h/v1.height};
+    const u=a.url||a.unsafeUrl;
+    if(u&&/^(https?:|mailto:|tel:)/i.test(u)){out.push({...box,url:u});continue}
+    if(a.dest){try{
+      const d=typeof a.dest==='string'?await doc.getDestination(a.dest):a.dest;
+      const idx=typeof d?.[0]==='number'?d[0]:await doc.getPageIndex(d[0]);
+      if(idx>=0)out.push({...box,page:idx});
+    }catch{}}
+  }
+  return out;
+}
+$('bookHost').addEventListener('click',ev=>{const a=ev.target.closest('a.plink[data-page]');if(!a)return;ev.preventDefault();ev.stopPropagation();R.flip?.flip(+a.dataset.page)},true);
+function rMsg(html){$('rMsg').innerHTML=html;$('rMsg').hidden=!html;$('bookHost').hidden=!!html}
+function rCount(){
+  if(!R.flip)return $('rCount').textContent='';
+  const i=R.flip.getCurrentPageIndex(),n=R.flip.getPageCount();
+  const two=R.flip.getOrientation()==='landscape'&&i>0&&i<n-1;
+  $('rCount').textContent=two?`Páginas ${i+1}–${Math.min(i+2,n)} de ${n}`:`Página ${i+1} de ${n}`;
+  $('rPrev').disabled=i===0;$('rNext').disabled=i>=n-(two?2:1);
+}
+function buildBook(){
+  if(!R.pages)return;
+  if(R.flip){R.cur=R.flip.getCurrentPageIndex();try{R.flip.destroy()}catch{}R.flip=null}
+  const host=$('bookHost');host.innerHTML='';
+  const st=document.querySelector('#reader .stagebk'),cs=getComputedStyle(st);
+  const aw=st.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight),ah=st.clientHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom);
+  const portrait=aw<760||R.pages.length<2;
+  let ph=ah,pw=ph*R.ratio;
+  const maxW=portrait?aw:aw/2;if(pw>maxW){pw=maxW;ph=pw/R.ratio}
+  pw=Math.floor(pw);ph=Math.floor(ph);
+  const el=document.createElement('div');host.appendChild(el);
+  host.style.width=(portrait?pw:pw*2)+'px';
+  R.flip=new St.PageFlip(el,{clickEventForward:true,useMouseEvents:true,width:pw,height:ph,size:'fixed',showCover:true,usePortrait:portrait,maxShadowOpacity:.45,mobileScrollSupport:false,flippingTime:650,drawShadow:true});
+  const pgs=R.pages.map((src,i)=>{const d=document.createElement('div');d.className='pg';d.dataset.density=(i===0||i===R.pages.length-1)?'hard':'soft';const im=new Image();im.src=src;im.alt='Página '+(i+1);d.appendChild(im);
+    for(const L of (R.links?.[i]||[])){const a=document.createElement('a');a.className='plink';
+      a.style.cssText=`left:${L.x*100}%;top:${L.y*100}%;width:${L.w*100}%;height:${L.h*100}%`;
+      if(L.url){a.href=L.url;if(/^tel:/i.test(L.url)){a.title='Ligar para '+L.url.slice(4)}else{a.target='_blank';a.rel='noopener';a.title=L.url}}
+      else{a.href='#';a.dataset.page=L.page;a.title='Ir para a página '+(L.page+1)}
+      d.appendChild(a)}
+    el.appendChild(d);return d});
+  R.flip.loadFromHTML(pgs);
+  R.flip.on('flip',rCount);R.flip.on('changeOrientation',rCount);
+  if(R.cur)R.flip.turnToPage(Math.min(R.cur,R.pages.length-1));
+  rCount();
+}
+async function openReader(e){
+  R.ed=e;R.cur=0;R.pages=null;
+  $('rTitle').textContent=`Edição ${e.numero} · ${e.titulo}`;
+  $('rPdf').href=dlUrl(e);$('rPdf').download=dlName(e);
+  $('reader').classList.add('on');document.body.style.overflow='hidden';$('rClose').focus();
+  $('rCount').textContent='';
+  if(R.cache[e.id]){R.pages=R.cache[e.id].pages;R.links=R.cache[e.id].links;R.ratio=R.cache[e.id].ratio;rMsg('');return buildBook()}
+  rMsg('<p>Abrindo a edição…</p><div class="bar2"><i id="rProg"></i></div>');
+  try{
+    await loadJs(BASE+'lib/pdf.min.js');await loadJs(BASE+'lib/page-flip.browser.js');
+    pdfjsLib.GlobalWorkerOptions.workerSrc=BASE+'lib/pdf.worker.min.js';
+    const doc=await pdfjsLib.getDocument({url:pdfSrc(e)}).promise;
+    if(R.ed!==e)return;
+    const n=doc.numPages,pages=[],links=[];
+    const targetH=Math.min(1600,Math.round(Math.max(900,innerHeight)*Math.min(2,devicePixelRatio||1)));
+    for(let i=1;i<=n;i++){
+      const pg=await doc.getPage(i);const v1=pg.getViewport({scale:1});
+      if(i===1)R.ratio=v1.width/v1.height;
+      const v=pg.getViewport({scale:targetH/v1.height});
+      const c=document.createElement('canvas');c.width=Math.round(v.width);c.height=Math.round(v.height);
+      const ctx=c.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,c.width,c.height);
+      await pg.render({canvasContext:ctx,viewport:v}).promise;
+      pages.push(c.toDataURL('image/jpeg',.86));
+      try{links.push(await pageLinks(doc,pg,v1))}catch{links.push([])}
+      if(R.ed!==e)return;
+      const pr=$('rProg');if(pr)pr.style.width=(i/n*100)+'%';
+      const m=$('rMsg').querySelector('p');if(m)m.textContent=`Preparando a página ${i} de ${n}…`;
+    }
+    R.cache[e.id]={pages,links,ratio:R.ratio};R.pages=pages;R.links=links;
+    rMsg('');buildBook();
+  }catch(err){
+    if(R.ed!==e)return;
+    rMsg(`<p>Não foi possível abrir o leitor desta edição agora.</p><p>Se a edição acabou de ser publicada, o leitor fica pronto em algumas horas. Enquanto isso, dá para ler no Google Drive.</p><p style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center">${pdfUrl(e)?`<a class="btn btn-v" href="${esc(pdfUrl(e))}" target="_blank" rel="noopener">Ler no Google Drive</a>`:''}<a class="btn btn-o" href="${esc(dlUrl(e))}" download="${esc(dlName(e))}">Baixar o PDF</a></p>`);
+  }
+}
+function closeReader(){
+  $('reader').classList.remove('on');document.body.style.overflow='';
+  if(R.flip){try{R.flip.destroy()}catch{}R.flip=null}
+  $('bookHost').innerHTML='';R.ed=null;
+}
+$('rClose').onclick=closeReader;
+$('rPrev').onclick=()=>R.flip?.flipPrev();
+$('rNext').onclick=()=>R.flip?.flipNext();
+addEventListener('keydown',ev=>{
+  if(!$('reader').classList.contains('on'))return;
+  if(ev.key==='Escape')closeReader();
+  else if(ev.key==='ArrowRight')R.flip?.flipNext();
+  else if(ev.key==='ArrowLeft')R.flip?.flipPrev();
+});
+let rT;addEventListener('resize',()=>{if(!R.pages||!$('reader').classList.contains('on'))return;clearTimeout(rT);rT=setTimeout(buildBook,250)});
+/* ===== Animações ao rolar ===== */
+/* barra superior: transparente sobre a capa, vira vidro fosco ao rolar */
+{const hdr=document.querySelector('header.top');
+ const sent=document.createElement('div');sent.style.cssText='position:absolute;top:0;left:0;height:24px;width:1px;pointer-events:none';document.body.prepend(sent);
+ new IntersectionObserver(([x])=>hdr.classList.toggle('sombra',!x.isIntersecting)).observe(sent);
+ const mede=()=>document.documentElement.style.setProperty('--hh',hdr.offsetHeight+'px');mede();new ResizeObserver(mede).observe(hdr);}
+const A={on:document.documentElement.classList.contains('anim'),visto:new WeakSet()};
+if(A.on){
+  A.pend=new Set();
+  A.mostra=t=>{if(!A.pend.delete(t))return;t.classList.add('in');A.io.unobserve(t);setTimeout(()=>{t.classList.remove('rv','in');t.style.removeProperty('--d')},1100+parseFloat(t.style.getPropertyValue('--d')||0)*1000)};
+  A.io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting||x.boundingClientRect.top<0)A.mostra(x.target)}),{rootMargin:'0px 0px -8% 0px',threshold:.08});
+  /* rolagem rápida (ou link para o meio da página) pode pular elementos: revela tudo que já ficou para trás */
+  let rq=0;addEventListener('scroll',()=>{if(rq||!A.pend.size)return;rq=requestAnimationFrame(()=>{rq=0;for(const t of A.pend)if(t.getBoundingClientRect().top<innerHeight)A.mostra(t)})},{passive:true});
+  A.pausa=new IntersectionObserver(es=>es.forEach(x=>x.target.classList.toggle('pausa',!x.isIntersecting)));
+  document.querySelectorAll('.feat,.sobre').forEach(el=>A.pausa.observe(el));
+  document.addEventListener('load',ev=>{const t=ev.target;if(t.tagName==='IMG')t.classList.add('ok')},true);
+}
+function revela(){
+  if(!A.on)return;
+  const marca=(el,d=0)=>{if(!el||A.visto.has(el))return;A.visto.add(el);el.classList.add('rv');el.style.setProperty('--d',d+'s');A.pend.add(el);A.io.observe(el)};
+  const fb=$('featBody');marca(fb.querySelector('.stage'));
+  fb.querySelector('.stage .book .cover')?.classList.add('flutua');
+  [...(fb.children[1]?.children||[])].forEach((el,i)=>marca(el,.08+i*.07));
+  marca(document.querySelector('.acervo .head'));marca(document.querySelector('.acervo .tools'),.08);
+  document.querySelectorAll('#lib .year h3').forEach(h=>marca(h));
+  document.querySelectorAll('#lib .row').forEach(r=>[...r.children].forEach((b,i)=>marca(b,Math.min(i,8)*.06)));
+  marca(document.querySelector('.sobre .sintro'));document.querySelectorAll('.sobre .card').forEach((c,i)=>marca(c,.1+i*.1));
+  document.querySelectorAll('.cover.real img').forEach(im=>{if(im.complete&&im.naturalWidth)im.classList.add('ok')});
+}
+
+(async()=>{
+  try{
+    const espera=(ms,v)=>new Promise(r=>setTimeout(()=>r(v),ms));
+    const [ed,rv]=await Promise.race([espera(9000,null).then(()=>{throw 0}),Promise.all([fetch(csvUrl('Edições')).then(r=>{if(!r.ok)throw 0;return r.text()}),fetch(csvUrl('Revista')).then(r=>r.ok?r.text():'').catch(()=>'')])]);
+    const rows=parseCSV(ed).filter(r=>r.some(c=>c.trim()));
+    const h=rows.shift()||[];
+    S.eds=rows.map((r,i)=>toEd(h,r,i+1)).filter(e=>e.pub==='sim'&&e.titulo&&e.ano);
+    for(const r of parseCSV(rv).slice(1)){const k=norm(r[0]);const v=(r[1]||'').trim();if(!v)continue;
+      if(k.startsWith('nome'))S.cfg.nome=v;else if(k.startsWith('sobre'))S.cfg.sobre=v}
+  }catch{S.err=true}
+  S.loaded=true;render();
+  // espera a capa em destaque e as fontes (no máximo ~4 s) antes de mostrar a página
+  const capa=document.querySelector('#featBody .cover.real img');
+  if(capa){capa.loading='eager';}
+  await Promise.race([new Promise(r=>setTimeout(r,4000)),Promise.all([
+    capa&&!capa.complete?new Promise(r=>{capa.addEventListener('load',r,{once:true});capa.addEventListener('error',r,{once:true})}):0,
+    document.fonts?.ready])]);
+  capa?.complete&&capa.naturalWidth&&capa.classList.add('ok');
+  revela();
+  requestAnimationFrame(()=>$('splash').classList.add('fora'));
+  setTimeout(()=>$('splash').remove(),700);
+  route();
+})();
+}
+</script>
+</body>
+</html>
