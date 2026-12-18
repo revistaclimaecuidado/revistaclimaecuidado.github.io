@@ -552,7 +552,8 @@ function render(){
 function openView(id){
   const e=S.eds.find(x=>x.id===id);if(!e)return;
   const sum=sumList(e),tags=tagList(e);
-  const aut=(e.autores||'').split(/\s*[,;]\s*|\s+e\s+/).filter(Boolean);
+  // autores separados só por ponto e vírgula (a vírgula faz parte do nome, ex.: "GAT 2, Baturité – CE")
+  const aut=(e.autores||'').split(';').map(x=>x.trim()).filter(Boolean);
   $('viewBody').innerHTML=`<button class="x xabs" data-close aria-label="Fechar">×</button>
    <div class="det">
     <aside class="dside">
